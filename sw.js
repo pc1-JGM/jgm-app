@@ -1,5 +1,5 @@
 // JGM O TO D - app shell cache (data hamesha live Apps Script se aata hai)
-var V = "jgm-shell-v2", FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
+var V = "jgm-shell-v3", FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(V).then(function (c) { return c.addAll(FILES); })); self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x !== V; }).map(function (x) { return caches.delete(x); })); }));
